@@ -13,17 +13,34 @@
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <junit.version>5.11.4</junit.version>
   </properties>
 
   <!-- Intentionally no runtime dependencies: HTTP, XML and JSON are handled with the JDK
-       and gameagent.util.Json. Test dependencies (e.g. JUnit) can be added later. -->
+       and gameagent.util.Json. JUnit tests are separate from src/test/java so test.bat
+       can continue compiling its dependency-free suite with plain javac. -->
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
 
   <build>
     <finalName>game-agent</finalName>
+    <testSourceDirectory>${project.basedir}/src/maven-test/java</testSourceDirectory>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-jar-plugin</artifactId>
+        <version>3.5.1</version>
         <configuration>
           <archive>
             <manifest>
@@ -34,4 +51,26 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <id>kuma-eval</id>
+      <build>
+        <finalName>my-agent</finalName>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-jar-plugin</artifactId>
+            <configuration>
+              <archive>
+                <manifest>
+                  <mainClass>gameagent.EvalMain</mainClass>
+                </manifest>
+              </archive>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

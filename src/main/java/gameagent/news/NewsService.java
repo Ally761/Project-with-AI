@@ -104,7 +104,13 @@ public class NewsService implements ProfileListener {
 
     static List<NewsItem> mergeAndSort(List<NewsItem> all) {
         Map<String, NewsItem> byLink = new LinkedHashMap<>();
-        for (NewsItem n : all) byLink.putIfAbsent(n.link(), n);
+        for (NewsItem n : all) {
+            NewsItem previous = byLink.get(n.link());
+            if (previous == null || (n.published() != null
+                    && (previous.published() == null || n.published().isAfter(previous.published())))) {
+                byLink.put(n.link(), n);
+            }
+        }
         List<NewsItem> out = new ArrayList<>(byLink.values());
         out.sort(Comparator.comparing((NewsItem n) -> n.published() == null ? Instant.EPOCH : n.published()).reversed());
         return out;

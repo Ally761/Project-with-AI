@@ -34,6 +34,26 @@ or `java -cp target/game-agent.jar gameagent.gui.GuiMain` (GUI).
 Your profile and saved data go in a `data/` folder, which is also git-ignored.
 No key? The app still starts, but anything that needs the AI will tell you so.
 
+## KUMA evaluation session
+
+Build the dependency-free JSON-lines evaluation JAR with the KUMA profile:
+
+```sh
+mvn -Pkuma-eval package
+```
+
+This creates `target/my-agent.jar`. The evaluation entry point is in this project
+and runs with `java -jar target/my-agent.jar --eval-session`. It keeps one agent
+and conversation alive while reading request JSON lines until EOF. Each answer
+is returned as one JSON line; diagnostics are written to stderr. The current
+dependency-free build does not export OTLP traces, so its response sets
+`telemetry_export_ok` to `false`.
+
+For the course Docker runner, copy `target/my-agent.jar` to
+`Stage3-Instruction/KUMA-Java/course-demo/my-agent.jar`, then build that runner
+image from its `course-demo` directory. Pass model configuration as environment
+variables to the container; do not package credentials in the JAR.
+
 ## What it can do
 
 | Feature | In the window | In the terminal |
@@ -78,6 +98,10 @@ you> /playtime Hades
 
 Run `test.bat` (Windows) or `./test.sh` (macOS / Linux). They work offline with fake servers and a fake AI,
 so they don't use your key. They also include checks that keep the design patterns intact.
+
+The separate JUnit 5 suite runs with `mvn test`. Its tests are in `src/maven-test/java`,
+so the plain `javac` scripts continue compiling only `src/test/java` without JUnit on
+their classpath. The JUnit tests use fakes and temporary directories and make no live API calls.
 
 ## How it's built
 
