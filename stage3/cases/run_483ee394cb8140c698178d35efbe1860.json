@@ -1,0 +1,168 @@
+{
+  "report_id": "judgment_a44086304bef4a93a5c6560438b60707",
+  "run_id": "run_483ee394cb8140c698178d35efbe1860",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "medium",
+      "message": "The step 1 output did not build the requested versioned index or record the required index version, corpus snapshot identifier, shard/replica layout, segment count, tombstone count, or commit point; it instead offered an unrelated recommendation redirect."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "medium",
+      "message": "The step 2 output did not use the requested index/corpus or return a constrained ranked slate with a reason for each included game; it listed external titles without explicit eligibility, scoring, reranking, or deduplication detail."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_72bc975703da4dfc828cf0fa286f5ed7",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "passed",
+        "issues": []
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "c4ae6b3900ba01c673a71131e2180ff6492325a55476301145ff5c2b81cf5675",
+            "pointer": "/components/3"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "b8c82d457b65a44f5472bd9c1dbeb91d37d77786609316f2dfa8560f5d965dbf",
+            "pointer": "/components/4"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "c4ae6b3900ba01c673a71131e2180ff6492325a55476301145ff5c2b81cf5675",
+            "pointer": "/components/3"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "b8c82d457b65a44f5472bd9c1dbeb91d37d77786609316f2dfa8560f5d965dbf",
+            "pointer": "/components/4"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "unverifiable",
+        "confidence": "low",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "c4ae6b3900ba01c673a71131e2180ff6492325a55476301145ff5c2b81cf5675",
+            "pointer": "/components/2"
+          },
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "c4ae6b3900ba01c673a71131e2180ff6492325a55476301145ff5c2b81cf5675",
+            "pointer": "/components/3"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "4facddc6fffca5e1982bcc86a22bb32544b46ec97fb24260a0dbdae76715cb8b",
+            "pointer": "/components/4"
+          }
+        ],
+        "reason_codes": [
+          "missing_evidence"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "c4ae6b3900ba01c673a71131e2180ff6492325a55476301145ff5c2b81cf5675",
+              "pointer": "/components/3"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "b8c82d457b65a44f5472bd9c1dbeb91d37d77786609316f2dfa8560f5d965dbf",
+              "pointer": "/components/4"
+            }
+          ]
+        },
+        {
+          "cause": "unknown",
+          "confidence": "low",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "c4ae6b3900ba01c673a71131e2180ff6492325a55476301145ff5c2b81cf5675",
+              "pointer": "/components/2"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "4facddc6fffca5e1982bcc86a22bb32544b46ec97fb24260a0dbdae76715cb8b",
+              "pointer": "/components/4"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. The Judge reported an unknown cause. The Judge reported missing evidence for its assessment. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

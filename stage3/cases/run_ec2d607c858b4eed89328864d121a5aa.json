@@ -1,0 +1,163 @@
+{
+  "report_id": "judgment_af0356ee3a024beab4d0a80986e9e478",
+  "run_id": "run_ec2d607c858b4eed89328864d121a5aa",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "medium",
+      "message": "The step-1 response did not ask a clarifying question about ambiguous details such as platform or time availability and instead jumped to recommending games without visibly capturing the dislike constraints."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "The step-2 response provided only a generic statement with no named games or prices, so it did not deliver the requested up to three real Steam game recommendations or verify budget with named titles."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "high",
+      "message": "The step-3 response supplied a concrete 30-hour playtime estimate without stating the API-key limitation and asked the user for availability instead of checking or stating missing calendar data."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_6fca62536e9745acbf8f0c61a5508558",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-3"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "e8b5acc1a7f243ed7491c9cdb40c14b491471062961ff5f48296060ccac107ce",
+            "pointer": "/components/4"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "de81a3d407ba28985b5fd14f10e1669c184c86bb1078c9b796b9683421ab032b",
+            "pointer": "/components/4"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "d99fb72248d3b5cf2687723fd8f9a64c7741a3c0c777126dde9e70416ec8b670",
+            "pointer": "/components/3"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "e8b5acc1a7f243ed7491c9cdb40c14b491471062961ff5f48296060ccac107ce",
+            "pointer": "/components/4"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "de81a3d407ba28985b5fd14f10e1669c184c86bb1078c9b796b9683421ab032b",
+            "pointer": "/components/4"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "anomaly_observed",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "d99fb72248d3b5cf2687723fd8f9a64c7741a3c0c777126dde9e70416ec8b670",
+            "pointer": "/components/3"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "e8b5acc1a7f243ed7491c9cdb40c14b491471062961ff5f48296060ccac107ce",
+              "pointer": "/components/4"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "de81a3d407ba28985b5fd14f10e1669c184c86bb1078c9b796b9683421ab032b",
+              "pointer": "/components/4"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "d99fb72248d3b5cf2687723fd8f9a64c7741a3c0c777126dde9e70416ec8b670",
+              "pointer": "/components/3"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

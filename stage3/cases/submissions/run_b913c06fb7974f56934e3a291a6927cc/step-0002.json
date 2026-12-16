@@ -1,0 +1,158 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "Based on your pace of 5 hours per week, it would take you around 10 weeks to finish The Witcher 3 (about 50 hours total).",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [
+      {
+        "path": "/workspace/data",
+        "change_type": "modified",
+        "file_type": "directory",
+        "before_hash": null,
+        "after_hash": null,
+        "before_size": 4096,
+        "after_size": 4096,
+        "before_mode": 493,
+        "after_mode": 493,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/data/profile.json",
+        "change_type": "modified",
+        "file_type": "file",
+        "before_hash": "sha256:1e096b3ddc176ed6b5351fcbcecd33b749d499606657c3ab55c73caa6a6764a6",
+        "after_hash": "sha256:0a5f6a07ae2925a87b182b1472d42f1fae931604241cd6f10553fee4586731dc",
+        "before_size": 2676,
+        "after_size": 3025,
+        "before_mode": 420,
+        "after_mode": 420,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      }
+    ],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 1,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {
+    "/workspace/data/profile.json": "--- /workspace/data/profile.json\n+++ /workspace/data/profile.json\n@@ -59,6 +59,11 @@\n       \"time\": \"2026-12-16T00:30:26.144547552Z\",\n       \"type\": \"preferences/chat\",\n       \"text\": \"Dislikes genre \\\"multiplayer-only\\\"; Dislikes tag \\\"multiplayer\\\"; Noted: Strong single-player stories preferred\"\n+    },\n+    {\n+      \"time\": \"2026-12-16T00:30:56.398635601Z\",\n+      \"type\": \"chat\",\n+      \"text\": \"The user asks: \\\"Can you estimate how long it would take me to finish one of the recommended games?\\\" Use the profile data to provide an estimate. If you cannot provide an estimate because required data is unavailable, clearly state that limitation.\"\n     }\n   ],\n   \"shown\": [\n"
+  },
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_b913c06fb7974f56934e3a291a6927cc",
+      "case_id": "case_880f2ba1e1c84b69b95396aee2be9a0c",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_b913c06fb7974f56934e3a291a6927cc",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-89b1ff324324558b366cc879c29d7424",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "file_change",
+          "path": "data",
+          "change_type": "modified",
+          "size_bytes": 4096
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "file_change",
+          "path": "data/profile.json",
+          "change_type": "modified",
+          "size_bytes": 3025,
+          "before_sha256": "1e096b3ddc176ed6b5351fcbcecd33b749d499606657c3ab55c73caa6a6764a6",
+          "after_sha256": "0a5f6a07ae2925a87b182b1472d42f1fae931604241cd6f10553fee4586731dc"
+        },
+        {
+          "component_id": "component-0002",
+          "sequence": 2,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "8d537355a4d88a988e31c181bd3f16ad63f5d5dee47b3a1b104863a030fb1efa",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0003",
+          "sequence": 3,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "b941bbd731234799bdc2550414a04885d42604118741fc3e613179362a28538c"
+        }
+      ]
+    },
+    "runtime_file_sources": {
+      "data": 0,
+      "data/profile.json": 1
+    },
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 2,
+      "retained_count": 2,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

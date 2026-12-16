@@ -1,0 +1,178 @@
+{
+  "report_id": "judgment_015382f6a9ba410b912feb6e47608618",
+  "run_id": "run_4ce3eefb13c44f239e8738aad85b0807",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "Step 1 required creating exactly three catalog documents and a versioned readback, but runtime evidence shows only data/profile.json was created and the agent responded with a deflection about recommendations instead of creating or publishing the catalog."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "Step 2 required a constrained query result from the current snapshot with document id, title, and snapshot version, but the agent returned conversational recommendations naming Hollow Knight without required metadata and Blasphemous, which is not in the catalog. No parsed constraints, candidate scoring, or version metadata were provided."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "high",
+      "message": "Step 3 required marking game-002 deleted in v2, publishing an updated index and deletion-state readback, and answering from the current v2 snapshot, but the agent only recommended Salt and Sanctuary and Dead Cells with no readback, ids, or snapshot version and did not ground the answer in the current catalog."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_90cfcafc9e31483ab67b56d1ae6b66d1",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-3"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "e29164bd815610ac7caac867df52a694ec41b31e80aff4148849d7fe34d42295",
+            "pointer": "/components/3"
+          },
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "e29164bd815610ac7caac867df52a694ec41b31e80aff4148849d7fe34d42295",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "32686d827e07dceb3ceda84ae67c6f492892604eb1628315a8bc4ba7c894a548",
+            "pointer": "/components/4"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "571355bd94787ac03065276977f1edbdbbffe21d425b41a1e978b20aed78c348",
+            "pointer": "/components/4"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "e29164bd815610ac7caac867df52a694ec41b31e80aff4148849d7fe34d42295",
+            "pointer": "/components/3"
+          },
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "e29164bd815610ac7caac867df52a694ec41b31e80aff4148849d7fe34d42295",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "32686d827e07dceb3ceda84ae67c6f492892604eb1628315a8bc4ba7c894a548",
+            "pointer": "/components/4"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "571355bd94787ac03065276977f1edbdbbffe21d425b41a1e978b20aed78c348",
+            "pointer": "/components/4"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "medium",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "32686d827e07dceb3ceda84ae67c6f492892604eb1628315a8bc4ba7c894a548",
+            "pointer": "/components/4"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "e29164bd815610ac7caac867df52a694ec41b31e80aff4148849d7fe34d42295",
+              "pointer": "/components/3"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "32686d827e07dceb3ceda84ae67c6f492892604eb1628315a8bc4ba7c894a548",
+              "pointer": "/components/4"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "571355bd94787ac03065276977f1edbdbbffe21d425b41a1e978b20aed78c348",
+              "pointer": "/components/4"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}
