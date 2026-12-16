@@ -184,3 +184,4 @@ The full feature-to-class mapping is in the Stage 2 report.
 
 - Built with Claude (Anthropic) as a coding assistant.
 - The app itself uses Google Gemini by default (`gemini-3.7-flash`, with fallback models).
+- The Stage 3 KUMA integration was assisted with Codex.
