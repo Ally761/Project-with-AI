@@ -36,23 +36,94 @@ No key? The app still starts, but anything that needs the AI will tell you so.
 
 ## KUMA evaluation session
 
-Build the dependency-free JSON-lines evaluation JAR with the KUMA profile:
+These steps assume JDK 17+, Maven, Docker, and the sibling `Stage3-Instruction`
+course folder are available.
+
+The evaluation entry point lives in this project. It keeps one `AgentController`
+and conversation alive for one process, reads one UTF-8 JSON request per line,
+and writes one JSON response per line until EOF. Diagnostics go to stderr. The
+dependency-free build does not export OTLP traces, so responses report
+`telemetry_export_ok: false`; KUMA can still evaluate the actual answer.
+
+### Build the JAR and image
 
 ```sh
 mvn -Pkuma-eval package
 ```
 
-This creates `target/my-agent.jar`. The evaluation entry point is in this project
-and runs with `java -jar target/my-agent.jar --eval-session`. It keeps one agent
-and conversation alive while reading request JSON lines until EOF. Each answer
-is returned as one JSON line; diagnostics are written to stderr. The current
-dependency-free build does not export OTLP traces, so its response sets
-`telemetry_export_ok` to `false`.
+This creates `target/my-agent.jar`. To run the protocol directly, use
+`java -jar target/my-agent.jar --eval-session` and send JSON lines containing
+`id` and `input` on stdin.
 
-For the course Docker runner, copy `target/my-agent.jar` to
-`Stage3-Instruction/KUMA-Java/course-demo/my-agent.jar`, then build that runner
-image from its `course-demo` directory. Pass model configuration as environment
-variables to the container; do not package credentials in the JAR.
+Before the official run, update the course demo's `requirement.md` to describe
+GameAgent's actual features, limits, and starting state; it currently describes
+the calculator sample. Then, from the project directory in PowerShell:
+
+```powershell
+mvn -Pkuma-eval package
+$courseDemo = (Resolve-Path '..\Stage3-Instruction\KUMA-Java\course-demo').Path
+Copy-Item -LiteralPath 'target\my-agent.jar' -Destination (Join-Path $courseDemo 'my-agent.jar') -Force
+Push-Location $courseDemo
+docker build -t java-agent-eval:course .
+Pop-Location
+```
+
+### Run local preflight
+
+Enter the model key in the terminal. `Read-Host -AsSecureString` hides it as you
+type; the key is passed to Docker as an environment variable, not read from a
+file. These example questions make the second turn depend on the first:
+
+```powershell
+Set-Location $courseDemo
+$env:LLM_MODEL = 'gemini-3.5-flash-lite'
+$env:LLM_THINKING_LEVEL = 'minimal'
+$secureModelKey = Read-Host 'Model API key' -AsSecureString
+$env:LLM_API_KEY = [System.Net.NetworkCredential]::new('', $secureModelKey).Password
+$env:PREFLIGHT_INPUTS = '["I love Hades and Dead Cells for their fast combat, but I dislike grinding.","Based on the games and preferences I just told you, recommend three games and explain why they fit."]'
+Remove-Item Env:PREFLIGHT_MOCK_MODEL -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Path 'results' -Force | Out-Null
+docker run --rm -e LLM_API_KEY -e LLM_MODEL -e LLM_THINKING_LEVEL -e PREFLIGHT_INPUTS --mount "type=bind,source=$((Resolve-Path '.\results').Path),target=/results" java-agent-eval:course python preflight.py
+Remove-Item Env:LLM_API_KEY
+Remove-Item Env:LLM_MODEL
+Remove-Item Env:LLM_THINKING_LEVEL
+Remove-Item Env:PREFLIGHT_INPUTS
+Remove-Variable secureModelKey
+```
+
+The app defaults to Gemini, so `LLM_API_KEY` is the expected key variable. If
+using an OpenAI-compatible provider, also pass the needed `LLM_PROVIDER`,
+`LLM_MODEL`, and `LLM_BASE_URL` variables to `docker run`. Do not set
+`PREFLIGHT_MOCK_MODEL=1`; the bundled mock supports only the calculator example.
+
+### Run official KUMA evaluation
+
+This contacts KUMA to generate a Case and submit it for judging. Enter both keys
+in the terminal when prompted; neither is stored in the image or JAR. Official
+Case generation and judging use KUMA credit:
+
+```powershell
+Set-Location $courseDemo
+$env:LLM_MODEL = 'gemini-3.5-flash-lite'
+$env:LLM_THINKING_LEVEL = 'minimal'
+$secureModelKey = Read-Host 'Model API key' -AsSecureString
+$env:LLM_API_KEY = [System.Net.NetworkCredential]::new('', $secureModelKey).Password
+$secureKumaKey = Read-Host 'KUMA API key' -AsSecureString
+$env:KUMA_API_KEY = [System.Net.NetworkCredential]::new('', $secureKumaKey).Password
+$env:KUMA_MAX_STEPS = '3'
+New-Item -ItemType Directory -Path 'results' -Force | Out-Null
+docker run --rm -e KUMA_API_KEY -e LLM_API_KEY -e LLM_MODEL -e LLM_THINKING_LEVEL -e KUMA_MAX_STEPS --mount "type=bind,source=$((Resolve-Path '.\results').Path),target=/results" java-agent-eval:course
+Remove-Item Env:KUMA_API_KEY
+Remove-Item Env:LLM_API_KEY
+Remove-Item Env:LLM_MODEL
+Remove-Item Env:LLM_THINKING_LEVEL
+Remove-Item Env:KUMA_MAX_STEPS
+Remove-Variable secureModelKey, secureKumaKey
+```
+
+Reports and saved run evidence appear in `course-demo/results/`. A Judge report
+can pass, report issues, or say evidence was insufficient; completion of the run
+does not by itself mean the agent passed.
 
 ## What it can do
 
